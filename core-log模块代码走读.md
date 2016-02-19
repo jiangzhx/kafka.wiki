@@ -1,6 +1,12 @@
 ### LogSegment
 > 每一个log,都包含俩个文件,.index对应代码OffsetIndex.scala, .log对应的FileMessageSet.scala
 
+### FileMessageSet
+> 在一些老的linux系统或者windows系统,可以在server.properties中配置    
+> log.preallocate=true默认为false    
+> log.segment.bytes可以决定初始化大小默认为1G,源码里面推荐512 * 1024 *1024    
+> 相关材料 [KIP-20](https://cwiki.apache.org/confluence/display/KAFKA/KIP-20+-+Enable+log+preallocate+to+improve+consume+performance+under+windows+and+some+old+Linux+file+system)
+
 ### 索引文件映射到内存
 > [src/main/scala/kafka/log/OffsetIndex.scala](https://github.com/jiangzhx/kafka/blob/trunk/core/src/main/scala/kafka/log/OffsetIndex.scala#L62)    
 > val raf = new RandomAccessFile(file, "rw")  
