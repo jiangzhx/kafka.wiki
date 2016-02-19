@@ -1,2 +1,5 @@
 # kafka源码阅读
 ### [配置环境中的问题](https://github.com/jiangzhx/kafka/wiki/%E9%85%8D%E7%BD%AE%E7%8E%AF%E5%A2%83%E4%B8%AD%E7%9A%84%E9%97%AE%E9%A2%98)  
+
+### [core/log模块代码走读](https://github.com/jiangzhx/kafka/wiki/core-log%E6%A8%A1%E5%9D%97%E4%BB%A3%E7%A0%81%E8%B5%B0%E8%AF%BB)  
+
