@@ -7,7 +7,8 @@
 > log.segment.bytes可以决定初始化大小默认为1G,源码里面推荐512 * 1024 *1024    
 > 相关材料 [KIP-20](https://cwiki.apache.org/confluence/display/KAFKA/KIP-20+-+Enable+log+preallocate+to+improve+consume+performance+under+windows+and+some+old+Linux+file+system)
 
-### 索引文件映射到内存
+### OffsetIndex
 > [src/main/scala/kafka/log/OffsetIndex.scala](https://github.com/jiangzhx/kafka/blob/trunk/core/src/main/scala/kafka/log/OffsetIndex.scala#L62)    
 > val raf = new RandomAccessFile(file, "rw")  
 > val idx = raf.getChannel.map(FileChannel.MapMode.READ_WRITE, 0, len) _#映射到内存,提高读取效率_
+> 
