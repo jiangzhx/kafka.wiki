@@ -4,8 +4,7 @@
 > 每次append数据到segment的时候maybeRoll都会执行，并根据以下条件，是否触发roll->flush数据到磁盘      
 `segment.size > config.segmentSize(1 * 1024 * 1024 * 1024) - messagesSize ||
 segment.size > 0 && time.milliseconds - segment.created > config.segmentMs - segment.rollJitterMs ||
-segment.index.isFull`
-
+segment.index.isFull`    
 
 > Log模块使用ConcurrentNavigableMap[java.lang.Long, LogSegment]指向磁盘数据
 
@@ -25,4 +24,4 @@ segment.index.isFull`
 > [src/main/scala/kafka/log/OffsetIndex.scala](https://github.com/jiangzhx/kafka/blob/trunk/core/src/main/scala/kafka/log/OffsetIndex.scala#L62)    
 > val raf = new RandomAccessFile(file, "rw")  
 > val idx = raf.getChannel.map(FileChannel.MapMode.READ_WRITE, 0, len) _#映射到内存,提高读取效率_
-> 
+> 由于数据是map到内存的，如果程序异常，内存数据没有刷新到硬盘，索引会损坏。
