@@ -7,7 +7,7 @@
   * segment.index.isFull 可以存储的最大索引个数为(10 * 1024 * 1024/8) 每一个entrie存储8个字节。这么计算可以存储1310720个日志    
 2. 通过源码可以知道，单个节点的kafka，没办法保证数据100%落地，他的数据刷新时在满足以上条件时触发。如果是多机情况下，replica保证数据在多台机器共存，只有一个节点的kafka触发了roll操作，数据就会准确落地。
 
-3. Log模块使用ConcurrentNavigableMap[java.lang.Long, LogSegment]指向磁盘数据
+3. Log模块使用ConcurrentSkipListMap[java.lang.Long, LogSegment]指向磁盘数据
 
 
 
