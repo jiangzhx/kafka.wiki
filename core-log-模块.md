@@ -1,3 +1,7 @@
+### Log
+> scheduler.schedule("flush-log", () => flush(newOffset), delay = 0L) 异步的flush数据到磁盘    
+> 在deleteOldSegments和maybeRoll俩个方法调用的时候，刷新当前内存数据到磁盘
+
 ### LogSegment
 > 每一个log,都包含俩个文件,.index对应代码OffsetIndex.scala, .log对应的FileMessageSet.scala
 
