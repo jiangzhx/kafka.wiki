@@ -5,6 +5,7 @@
 > 在一些老的linux系统或者windows系统,可以在server.properties中配置    
 > log.preallocate=true默认为false    
 > log.segment.bytes可以决定初始化大小默认为1G,源码里面推荐512 * 1024 *1024    
+> 以上俩个参数，是为了提高文件系统效率    
 > 相关材料 [KIP-20](https://cwiki.apache.org/confluence/display/KAFKA/KIP-20+-+Enable+log+preallocate+to+improve+consume+performance+under+windows+and+some+old+Linux+file+system)
 
 ### OffsetIndex
