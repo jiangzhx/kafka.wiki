@@ -7,6 +7,9 @@ segment.size > 0 && time.milliseconds - segment.created > config.segmentMs - seg
 segment.index.isFull`
 
 
+> Log模块使用ConcurrentNavigableMap[java.lang.Long, LogSegment]指向磁盘数据
+
+
 
 ### LogSegment
 > 每一个log,都包含俩个文件,.index对应代码OffsetIndex.scala, .log对应的FileMessageSet.scala
