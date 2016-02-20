@@ -4,7 +4,7 @@
 每次append数据到segment的时候maybeRoll都会执行，并根据以下条件，是否触发roll->flush数据到磁盘      
   * segment.size > config.segmentSize(1 * 1024 * 1024 * 1024) - messagesSize 文件大于1G    
   * segment.size > 0 && time.milliseconds - segment.created > config.segmentMs - segment.rollJitterMs 文件大于0，并且当前时间减去创建时间大于日志的最大的存活时间(默认7天)，注：rollJitterMs默认为0，如果不为0，会计算一个Utils.abs(scala.util.Random.nextInt()) % math.min(segmentJitterMs, segmentMs)当作随机数,猜测是为了必须时间到了以后，全部数据一次触发roll
-  * segment.index.isFull
+  * segment.index.isFull 可以存储的最大索引个数为(10 * 1024 * 1024/8) 每一个entrie存储8个字节。这么计算可以存储1310720个日志    
 2. 通过源码可以知道，单个节点的kafka，没办法保证数据100%落地，他的数据刷新时在满足以上条件时触发。如果是多机情况下，replica保证数据在多台机器共存，只有一个节点的kafka触发了roll操作，数据就会准确落地。
 
 3. Log模块使用ConcurrentNavigableMap[java.lang.Long, LogSegment]指向磁盘数据
