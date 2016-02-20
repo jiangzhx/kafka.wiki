@@ -1,7 +1,12 @@
 ### Log
 > scheduler.schedule("flush-log", () => flush(newOffset), delay = 0L) 异步的flush数据到磁盘    
-> 在deleteOldSegments和maybeRoll俩个方法调用的时候，刷新当前内存数据到磁盘
-> maybeRoll是在segment size大于默认1 * 1024 * 1024 * 1024大小的时候触发。每次append数据的时候都会检查
+> 在deleteOldSegments和maybeRoll俩个方法调用的时候，刷新当前内存数据到磁盘    
+> 每次append数据到segment的时候maybeRoll都会执行，并根据以下条件，是否触发roll->flush数据到磁盘      
+`segment.size > config.segmentSize(1 * 1024 * 1024 * 1024) - messagesSize ||
+segment.size > 0 && time.milliseconds - segment.created > config.segmentMs - segment.rollJitterMs ||
+segment.index.isFull`
+
+
 
 ### LogSegment
 > 每一个log,都包含俩个文件,.index对应代码OffsetIndex.scala, .log对应的FileMessageSet.scala
