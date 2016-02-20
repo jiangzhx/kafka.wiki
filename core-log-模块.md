@@ -23,5 +23,5 @@ segment.index.isFull`
 ### OffsetIndex
 > [src/main/scala/kafka/log/OffsetIndex.scala](https://github.com/jiangzhx/kafka/blob/trunk/core/src/main/scala/kafka/log/OffsetIndex.scala#L62)    
 > val raf = new RandomAccessFile(file, "rw")  
-> val idx = raf.getChannel.map(FileChannel.MapMode.READ_WRITE, 0, len) _#映射到内存,提高读取效率_
+> val idx = raf.getChannel.map(FileChannel.MapMode.READ_WRITE, 0, len) _#映射到内存,提高读取效率_    
 > 由于数据是map到内存的，如果程序异常，内存数据没有刷新到硬盘，索引会损坏。
