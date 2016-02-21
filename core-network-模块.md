@@ -4,13 +4,9 @@
 3. 每个broker包含一个ConnectionQuotas链接配额
 4. 每个broker包含多个Acceptor，每一个endpoint创建一个Acceptor，同时SocketServer使用mutable.Map[EndPoint, Acceptor]保持了对所有Acceptor的引用
 
-
-### Processor
-1. 
-
-
 ### RequestChannel
 1. 包含俩个参数：totalProcessorThreads=numProcessorThreads(默认3) * endpoints.size, maxQueuedRequests(queued.max.requests，默认500)
+2. 初始化responseQueues = new Array[BlockingQueue[RequestChannel.Response]](numProcessors)
 
 
 ### ConnectionQuotas
@@ -23,3 +19,18 @@ max.connections.per.ip.overrides=192.168.1.1:20` 解释为禁止任何IP创建�
 2. 与Selector一起使用时，Channel必须处于非阻塞模式下。serverChannel.configureBlocking(false) 是必须的
 3. 包含多个Processor,并在构造的时候使用Utils.newThread启动Processor，并且会在Processor完全启动以后CountDownLatch.countDown()标记Acceptor启动成功。
 4. accept链接以后，使用round robin(currentProcessor = (currentProcessor + 1) % processors.length)算法交付给processor处理
+5. 每accept一个链接，就做以下处理`      connectionQuotas.inc(socketChannel.socket().getInetAddress)
+      socketChannel.configureBlocking(false);
+      socketChannel.socket().setTcpNoDelay(true);
+      socketChannel.socket().setKeepAlive(true);
+      socketChannel.socket().setSendBufferSize(sendBufferSize);` 然后交付给processor。
+
+### Processor
+1. 构造了一个org.apache.kafka.common.network.Selector
+2. 基于不同的protocol，使用ChannelBuilders创建不同的channelBuilder。默认是PlaintextChannelBuilder。
+3. SocketChannel通过Kselector的register方法channelBuilder.buildChannel成KafkaChannel
+
+
+### TransportLayer
+1. 默认是PlaintextTransportLayer
+
