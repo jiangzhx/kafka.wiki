@@ -12,6 +12,8 @@ public void register(String id, SocketChannel socketChannel) throws ClosedChanne
 }
 ```
 
+
+
 * 处理所有和I/O相关的工作，并且不会blocking。包括完成连接，关闭连接，初始化send,并且处理sends和receives
 ```
 public void poll(long timeout) throws IOException
