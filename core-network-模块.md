@@ -1,3 +1,9 @@
+### 前提
+阅读本模块代码，需要有java nio的知识    
+[学习测试java nio 服务器端类](https://gist.github.com/jiangzhx/7d6bf1aa9bfdc77e0790)          
+[学习测试java nio 客户端类](https://gist.github.com/jiangzhx/873be8d349f6849454a7)     
+[IBM-NIO 入门](http://www.ibm.com/developerworks/cn/education/java/j-nio/j-nio.html)
+
 ### SocketServer
 1. 一台服务器，可以启动多个broker对应不同的 协议://IP:port,默认的为PLAINTEXT://:9092,可以用逗号分隔listeners=ssl://192.1.1.8:9093, plaintext://10.1.1.5:9092     
 2. 每个broker启动num.network.threads*endpoints(listeners)个Processor,每个Processor都指向同一个RequestChannel当作队列
