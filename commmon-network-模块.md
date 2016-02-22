@@ -1,6 +1,6 @@
 ### Selector
-1. 核心逻辑，register channel到org.apache.kafka.common.network.Selector
-```
+* 核心逻辑，register channel到org.apache.kafka.common.network.Selector
+```scala
 //在core/network/SocketServer中由protocol决定channelBuilder的子类，默认为PlaintextChannelBuilder
 private val channelBuilder = ChannelBuilders.create(protocol, Mode.SERVER, LoginType.SERVER, channelConfigs)
 //封装SocketChannel到KafkaChannel
@@ -10,9 +10,9 @@ public void register(String id, SocketChannel socketChannel) throws ClosedChanne
     key.attach(channel);
     this.channels.put(id, channel);
 }
-```    
+```
 
-2. asdfasdf
+* 处理所有和I/O相关的工作，并且不会blocking。包括完成连接，关闭连接，初始化send,并且处理sends和receives
 ```
 public void poll(long timeout) throws IOException
 
