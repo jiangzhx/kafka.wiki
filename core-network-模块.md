@@ -11,11 +11,11 @@
 * 每个broker包含多个Acceptor，每一个endpoint创建一个Acceptor，同时SocketServer使用mutable.Map[EndPoint, Acceptor]保持了对所有Acceptor的引用
 
 ### RequestChannel
+* 包含的核心三个类 Request, Response, Session
 * 包含俩个参数：totalProcessorThreads=numProcessorThreads(默认3) * endpoints.size, maxQueuedRequests(queued.max.requests，默认500)
 * 初始化responseQueues = new Array[BlockingQueue[RequestChannel.Response]](numProcessors)
 * 初始化requestQueue = new ArrayBlockingQueue[RequestChannel.Request](queueSize)
-* Request
-* Response
+
 
 
 
@@ -23,6 +23,9 @@
 . 包含俩个参数：maxConnectionsPerIp(max.connections.per.ip每个IP可以保持的连接数，可以用来限流,默认值2147483647), maxConnectionsPerIpOverrides针对独立IP来限制，max.connections.per.ip.overrides=192.168.1.1:5(允许5个链接), 192.168.1.3:0(禁止创建链接) 非常重要的参数，这样就可以把broker放到外网，只限制个别IP可以访问。`max.connections.per.ip=0
 max.connections.per.ip.overrides=192.168.1.1:20` 解释为禁止任何IP创建链接，仅仅允许192.168.1.1创建20个链接。参考链接[Limit the maximum number of connections per ip address](https://issues.apache.org/jira/browse/KAFKA-1512)
 
+
+### KafkaChannel
+* 包含TransportLayer, Authenticator, NetworkReceive, Send四个核心模块
 
 ### Acceptor
 * 包含一个java.nio.Selector [Java NIO系列教程（六） Selector](http://ifeve.com/selectors/)
