@@ -29,4 +29,43 @@ public void poll(long timeout) throws IOException
 ### Send
 
 ### NetworkReceive
+* 核心代码，从channel读取数据
+```java
+//伪代码
+ByteBuffer size
+
+public long readFromReadableChannel(ReadableByteChannel channel) throws IOException {
+    int read = 0;
+    if (size.hasRemaining()) {
+        //默认读取4个字节放到缓冲对象size里
+        int bytesRead = channel.read(size);
+        if (bytesRead < 0)
+            throw new EOFException();
+        //从channel里面已经读取的总数据量
+        read += bytesRead;
+        //判断是否读齐4个字节(int)
+        if (!size.hasRemaining()) {
+            size.rewind();
+            //获取收到数据的字节数
+            int receiveSize = size.getInt();
+            if (receiveSize < 0)
+                throw new InvalidReceiveException("Invalid receive (size = " + receiveSize + ")");
+            if (maxSize != UNLIMITED && receiveSize > maxSize)
+                throw new InvalidReceiveException("Invalid receive (size = " + receiveSize + " larger than " + maxSize + ")");
+            //根据receiveSize大小，申请buffer的内存大小
+            this.buffer = ByteBuffer.allocate(receiveSize);
+        }
+    }
+    if (buffer != null) {
+        //如果buffer内存申请成功，从channel里面读取buffer长度的数据
+        int bytesRead = channel.read(buffer);
+        if (bytesRead < 0)
+            throw new EOFException();
+        //通过上面代码可以知道当前的read=size(int)+size.getInt()=4字节+后续内容的实际大小
+        read += bytesRead;
+    }
+
+    return read;
+}
+```
 * [A Guide To The Kafka Protocol](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol)
