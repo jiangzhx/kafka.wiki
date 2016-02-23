@@ -13,6 +13,12 @@ public void register(String id, SocketChannel socketChannel) throws ClosedChanne
 ```
 
 
+* 使用LinkedHashMap来做LRUCache
+[基于LinkedHashMap的LRUCache实现](https://tonydeng.github.io/2015/07/16/linkedhashmap-based-lrucache-implementation/)
+```java
+this.lruConnections = new LinkedHashMap<String, Long>(16, .75F, true)
+```
+
 
 * 处理所有和I/O相关的工作，并且不会blocking。包括完成连接，关闭连接，初始化send,并且处理sends和receives
 ```
