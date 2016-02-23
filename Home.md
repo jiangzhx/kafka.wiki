@@ -1,14 +1,18 @@
 # kafka源码阅读
 
 ## 常见问题
-### [配置环境中的问题](https://github.com/jiangzhx/kafka/wiki/%E9%85%8D%E7%BD%AE%E7%8E%AF%E5%A2%83%E4%B8%AD%E7%9A%84%E9%97%AE%E9%A2%98)  
+* [配置环境中的问题](https://github.com/jiangzhx/kafka/wiki/%E9%85%8D%E7%BD%AE%E7%8E%AF%E5%A2%83%E4%B8%AD%E7%9A%84%E9%97%AE%E9%A2%98)  
 
 ## core模块
-### [core/log 模块](https://github.com/jiangzhx/kafka/wiki/core-log-%E6%A8%A1%E5%9D%97)  
-
-### [core/server 模块](https://github.com/jiangzhx/kafka/wiki/core-server-%E6%A8%A1%E5%9D%97)  
-
-### [core/network 模块](https://github.com/jiangzhx/kafka/wiki/core-network-%E6%A8%A1%E5%9D%97)  
+* [core/log 模块](https://github.com/jiangzhx/kafka/wiki/core-log-%E6%A8%A1%E5%9D%97)  
+* [core/server 模块](https://github.com/jiangzhx/kafka/wiki/core-server-%E6%A8%A1%E5%9D%97)  
+* [core/network 模块](https://github.com/jiangzhx/kafka/wiki/core-network-%E6%A8%A1%E5%9D%97)  
 
 ## clients 模块
-### [commmon/network 模块](https://github.com/jiangzhx/kafka/wiki/commmon-network-%E6%A8%A1%E5%9D%97)  
+* [commmon/network 模块](https://github.com/jiangzhx/kafka/wiki/commmon-network-%E6%A8%A1%E5%9D%97)  
+
+
+***
+## 相关材料
+* [A Guide To The Kafka Protocol](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol)
+* [kafka官方默认配置](https://kafka.apache.org/documentation.html#brokerconfigs)
