@@ -10,6 +10,7 @@
 * [core/coordinator 模块]
 * [core/cluster 模块]
 * [core/utils 模块](https://github.com/jiangzhx/kafka/wiki/core-utils-%E6%A8%A1%E5%9D%97)  
+* [core/controller 模块](https://github.com/jiangzhx/kafka/wiki/core-controller-%E6%A8%A1%E5%9D%97)  
 
 ## clients 模块
 * [commmon/network 模块](https://github.com/jiangzhx/kafka/wiki/commmon-network-%E6%A8%A1%E5%9D%97)  
