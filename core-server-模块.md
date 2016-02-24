@@ -16,4 +16,8 @@
 * Pool
 * ReplicaFetcherManager
 * isrChangeSet isr全称in-sync replicas，该partition存活的节点
-* 当replicaManager.startup()时，启动maybeShrinkIsr,maybePropagateIsrChanges俩个方法的定时任务
+* 当replicaManager.startup()时，启动maybeShrinkIsr,maybePropagateIsrChanges俩个方法的定时任务    
+    * maybeShrinkIsr 检查每个partition的replica,算法如下 `candidateReplicas.filter(r => (time.milliseconds - r.lastCaughtUpTimeMs) > maxLagMs)` 距离上次响应时间大于replica.lag.time.max.ms(默认10000ms)，如果大于就从isr中删除。
+    * maybePropagateIsrChanges 定时符合以下`(isrChangeSet.nonEmpty &&
+        (lastIsrChangeMs.get() + ReplicaManager.IsrChangePropagationBlackOut < now ||
+          lastIsrPropagationMs.get() + ReplicaManager.IsrChangePropagationInterval < now))`条件同步isr变化到zookeeper
