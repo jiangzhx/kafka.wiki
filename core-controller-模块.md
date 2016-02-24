@@ -1,0 +1,14 @@
+### KafkaController
+* PartitionStateMachine  partition状态机
+* ReplicaStateMachine    Replica状态机
+* ZookeeperLeaderElector 使用Zookeeper进行master选举
+* OfflinePartitionLeaderSelector
+* ReassignedPartitionLeaderSelector
+* PreferredReplicaPartitionLeaderSelector
+* ControlledShutdownLeaderSelector
+* ControllerBrokerRequestBatch
+* TopicDeletionManager 
+* startup()
+  * registerSessionExpirationListener 注册zookeeper的subscribeStateChanges
+      * 当handleNewSession的时候，先把当前服务都暂停onControllerResignation。然后使用ZookeeperLeaderElector 在/controller path进行leader elect
+      *onControllerFailover 
