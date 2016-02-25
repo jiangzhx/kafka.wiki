@@ -1,4 +1,20 @@
 ### KafkaController
+* OfflinePartitionLeaderSelector  
+  * 离线或者创建新partion的时候，都会用来选举replica leader
+  * 如果没有broker在isr中，unclean.leader.election.enable为false，抛出NoReplicaOnlineException
+  * 如果没有broker在isr中，unclean.leader.election.enable为true
+    * 判断是否有存活的replicas,如果没有存活的，抛出NoReplicaOnlineException
+    * 判断是否有存活的replicas，如果有存活的，newLeader = liveAssignedReplicas.head 为 leader
+  * 如果有broker在isr中，liveReplicasInIsr.head 为 leader
+
+* ReassignedPartitionLeaderSelector  
+
+
+* PreferredReplicaPartitionLeaderSelector
+* ControlledShutdownLeaderSelector
+
+
+
 * PartitionStateMachine  partition状态机
 * ReplicaStateMachine    Replica状态机
 * ZookeeperLeaderElector 使用Zookeeper进行master选举
