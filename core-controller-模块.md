@@ -24,8 +24,13 @@
   * initializeReplicaState 初始化Replica状态(ReplicaDeletionIneligible|OnlineReplica)
   * handleStateChanges
     * NonExistentReplica --> NewReplica
-    * NonExistentReplica --> NewReplica
-    * NonExistentReplica --> NewReplica
+    * NewReplica -> OnlineReplica
+    * OnlineReplica,OfflineReplica -> OnlineReplica
+    * NewReplica,OnlineReplica,OfflineReplica,ReplicaDeletionIneligible -> OfflineReplica
+    * OfflineReplica -> ReplicaDeletionStarted
+    * ReplicaDeletionStarted -> ReplicaDeletionSuccessful
+    * ReplicaDeletionStarted -> ReplicaDeletionIneligible
+    * ReplicaDeletionSuccessful -> NonExistentReplica
 
 #### 相关
 * TopicDeletionManager 
