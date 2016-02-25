@@ -22,8 +22,12 @@
 
 * ReplicaStateMachine    Replica状态机
   * initializeReplicaState 初始化Replica状态(ReplicaDeletionIneligible|OnlineReplica)
-  * handleStateChanges
-    * NonExistentReplica --> NewReplica
+  * handleStateChanges(controllerContext.allLiveReplicas(), OnlineReplica)
+    * NewReplica --> OnlineReplica  增加replicaid到currentAssignedReplicas
+    * OnlineReplica,OfflineReplica,ReplicaDeletionIneligible -> OnlineReplica 
+
+  * 各种状态可以变化的关系
+    * NonExistentReplica --> NewReplica 
     * NewReplica -> OnlineReplica
     * OnlineReplica,OfflineReplica -> OnlineReplica
     * NewReplica,OnlineReplica,OfflineReplica,ReplicaDeletionIneligible -> OfflineReplica
