@@ -27,7 +27,7 @@
     * OnlineReplica,OfflineReplica,ReplicaDeletionIneligible -> OnlineReplica 
 
   * 各种状态可以变化的关系
-    * NonExistentReplica --> NewReplica 
+    * NonExistentReplica -> NewReplica 
     * NewReplica -> OnlineReplica
     * OnlineReplica,OfflineReplica -> OnlineReplica
     * NewReplica,OnlineReplica,OfflineReplica,ReplicaDeletionIneligible -> OfflineReplica
