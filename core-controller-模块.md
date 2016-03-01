@@ -38,6 +38,14 @@
 
 #### 相关
 * TopicDeletionManager 
+  * 使用ReentrantLock来进行锁
+  * doWork()里面 先判断是否所有的replica已经删除了topic，如果删除成功completeDeleteTopic
+    * 注销在该topic上面的相关partition的在zookeeper上面listener监听
+    * 使用replicaStateMachine通知该topic状态变成ReplicaDeletionSuccessful
+    * 当上一步成功以后，把该topic状态改成NonExistentReplica
+    * replica处理完成以后，先把partition的状态改成OfflinePartition,下一步NonExistentPartition
+    * 从当前topicsToBeDeleted队列，删除topic
+    * 删除操作完成
 * startup()
   * registerSessionExpirationListener 注册zookeeper的subscribeStateChanges
       * 当handleNewSession的时候，先把当前服务都暂停onControllerResignation。
