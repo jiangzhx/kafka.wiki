@@ -7,7 +7,7 @@
 * [core/log 模块](https://github.com/jiangzhx/kafka/wiki/core-log-%E6%A8%A1%E5%9D%97)  
 * [core/server 模块](https://github.com/jiangzhx/kafka/wiki/core-server-%E6%A8%A1%E5%9D%97)  
 * [core/network 模块](https://github.com/jiangzhx/kafka/wiki/core-network-%E6%A8%A1%E5%9D%97)  
-* [core/coordinator 模块]
+* [core/coordinator 模块](https://github.com/jiangzhx/kafka/wiki/core-coordinator-%E6%A8%A1%E5%9D%97)  
 * [core/cluster 模块]
 * [core/utils 模块](https://github.com/jiangzhx/kafka/wiki/core-utils-%E6%A8%A1%E5%9D%97)  
 * [core/controller 模块](https://github.com/jiangzhx/kafka/wiki/core-controller-%E6%A8%A1%E5%9D%97)  
