@@ -57,4 +57,4 @@ ssl.truststore.password=test1234
 
 * 疑问
    * 如果客户端不配置client-ssl.properties，连接9093端口没有错误信息，服务器端日志也没记录。如果被恶意连接，应该会有风险
-
+   * ssl.truststore.password 如果错误了，客户端会有报错信息，但是服务器没日志。
