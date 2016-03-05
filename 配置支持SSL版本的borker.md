@@ -1,5 +1,6 @@
 ### 常见问题
 * 如果使用EC2的服务器,并且从外网访问broker,一定要注意修改 advertised.host.name 值,默认是InetAddress.getLocalHost.getHostAddress,在EC2上面获取的是内网IP. 
+* 官方常见问题:https://cwiki.apache.org/confluence/display/KAFKA/FAQ
 
 ### 为什么需要支持SSL安全的broker
 * 部署跨机房的kafka服务，需要把broker端口在公网开发
